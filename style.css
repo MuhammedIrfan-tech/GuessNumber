@@ -1,0 +1,113 @@
+ body {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            font-family: 'Courier New', monospace;
+            color: #00ff88;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .game-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #00ff88;
+            animation: glitch 2s ease-in-out infinite alternate;
+        }
+        .instructions {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            animation: fadeIn 1.5s ease-out;
+        }
+        .number-display {
+            text-align: center;
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #ff0080;
+            text-shadow: 0 0 20px #ff0080;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .guess-input {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-control {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+            max-width: 200px;
+            margin: 0 auto;
+        }
+        .form-control::placeholder {
+            color: #00ff88;
+        }
+        .btn-guess {
+            background: linear-gradient(45deg, #ff0080, #00ff88);
+            border: none;
+            padding: 10px 30px;
+            font-size: 1.2rem;
+            border-radius: 25px;
+            color: #000;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            animation: glow 1s ease-in-out infinite alternate;
+        }
+        .btn-guess:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #00ff88;
+        }
+        .feedback {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-top: 20px;
+            animation: fadeIn 2.5s ease-out;
+        }
+        .animated-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="45" y="45" width="10" height="10" fill="%2300ff88" opacity="0.1"><animate attributeName="opacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite"/></rect></svg>') repeat;
+            z-index: -1;
+            animation: scan 5s linear infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        @keyframes glow {
+            from { box-shadow: 0 0 5px #00ff88; }
+            to { box-shadow: 0 0 20px #00ff88, 0 0 30px #ff0080; }
+        }
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        .card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #00ff88;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 255, 136, 0.3);
+        }
